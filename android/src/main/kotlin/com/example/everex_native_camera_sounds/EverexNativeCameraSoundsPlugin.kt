@@ -10,6 +10,10 @@ import io.flutter.plugin.common.MethodChannel.Result
 
 import android.media.MediaActionSound
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+
 /** EverexNativeCameraSoundsPlugin */
 class EverexNativeCameraSoundsPlugin: FlutterPlugin, MethodCallHandler {
   /// The MethodChannel that will the communication between Flutter and native Android
