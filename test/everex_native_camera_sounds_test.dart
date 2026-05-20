@@ -7,26 +7,23 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 class MockEverexNativeCameraSoundsPlatform
     with MockPlatformInterfaceMixin
     implements EverexNativeCameraSoundsPlatform {
+  bool playCalled = false;
+  bool startRecordCalled = false;
+  bool endRecordCalled = false;
 
   @override
-  Future<String?> getPlatformVersion() => Future.value('42');
-
-  @override
-  Future<void> endRecord() {
-    // TODO: implement endRecord
-    throw UnimplementedError();
+  Future<void> play() async {
+    playCalled = true;
   }
 
   @override
-  Future<void> play() {
-    // TODO: implement play
-    throw UnimplementedError();
+  Future<void> startRecord() async {
+    startRecordCalled = true;
   }
 
   @override
-  Future<void> startRecord() {
-    // TODO: implement startRecord
-    throw UnimplementedError();
+  Future<void> endRecord() async {
+    endRecordCalled = true;
   }
 }
 
@@ -37,9 +34,12 @@ void main() {
     expect(initialPlatform, isInstanceOf<MethodChannelEverexNativeCameraSounds>());
   });
 
-  test('getPlatformVersion', () async {
-    EverexNativeCameraSounds everexNativeCameraSoundsPlugin = EverexNativeCameraSounds();
-    MockEverexNativeCameraSoundsPlatform fakePlatform = MockEverexNativeCameraSoundsPlatform();
+  test('play routes through platform interface', () async {
+    final fakePlatform = MockEverexNativeCameraSoundsPlatform();
     EverexNativeCameraSoundsPlatform.instance = fakePlatform;
+
+    await EverexNativeCameraSounds.play();
+
+    expect(fakePlatform.playCalled, isTrue);
   });
 }
